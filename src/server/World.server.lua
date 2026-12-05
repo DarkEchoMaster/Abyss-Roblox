@@ -221,11 +221,14 @@ end
 buildVoxelMap()
 local monster = makeLanternjaw()
 
+local monsterHome = monster:GetPivot()
 task.spawn(function()
+    local phase = 0
     while monster.Parent do
-        local start = monster:GetPivot()
-        local offset = CFrame.new(0, math.sin(os.clock() * 0.45) * 2, math.sin(os.clock() * 0.2) * 3)
-        monster:PivotTo(CFrame.new(start.Position + offset.Position) * CFrame.Angles(0, math.sin(os.clock() * 0.18) * 0.12, 0))
+        phase += 0.1
+        local bob = math.sin(phase * 0.45) * 2
+        local drift = math.sin(phase * 0.2) * 3
+        monster:PivotTo(monsterHome * CFrame.new(0, bob, drift) * CFrame.Angles(0, math.sin(phase * 0.18) * 0.12, 0))
         task.wait(0.1)
     end
 end)
